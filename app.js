@@ -266,16 +266,7 @@ function toggleLanguage() {
 }
 
 
-function getSupabaseConfig() {
-  // Allow user to configure Supabase without editing code.
-  // Stored locally in the browser (localStorage).
-  const saved = (() => {
-    try { return JSON.parse(localStorage.getItem("seriesly_supabase_config") || "null"); }
-    catch { return null; }
-  })();
-  const url = (saved?.url || "").trim() || "https://rabgneydqiokdpujhzoz.supabase.co";
-  const anonKey = (saved?.anonKey || "").trim() || "sb_publishable_F0_4FEiwmaxdLMSD0GOR9A_6AeQ4g8i";
-  return { url, anonKey, hasUserConfig: !!saved };
+
 }
 
 function isLikelySupabaseAnonKey(k) {
