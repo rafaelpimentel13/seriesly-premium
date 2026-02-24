@@ -266,19 +266,22 @@ function toggleLanguage() {
 }
 
 
+const SUPABASE_URL = "https://rabgneyqdiokdpujhoz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_...";
 
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 }
 
-function isLikelySupabaseAnonKey(k) {
-  // Supabase anon keys are JWTs and usually start with "eyJ"
-  return typeof k === "string" && k.trim().startsWith("eyJ");
 }
 
 // ---------- SUPABASE INIT ----------
 
 function initSupabase() {
   try {
-    const { url, anonKey } = getSupabaseConfig();
+    const { url, anonKey } = ;
 
     if (!window.supabase) {
       throw new Error("SDK do Supabase não foi carregada. Verifique sua conexão ou o script do CDN.");
@@ -819,7 +822,7 @@ async function createFolder() {
 
 /* ---------- SUPABASE CONFIG MODAL ---------- */
 function openSupabaseConfigModal() {
-  const { url, anonKey } = getSupabaseConfig();
+  const { url, anonKey } = ;
   const u = document.getElementById("supabase-url-input");
   const k = document.getElementById("supabase-key-input");
   if (u) u.value = url;
